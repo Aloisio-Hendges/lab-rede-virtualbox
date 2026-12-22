@@ -1,46 +1,23 @@
-# Lab de Rede: Linux + Windows 11 no VirtualBox
+# Network Lab: Linux + Windows 11 on VirtualBox
 
-Rede virtual entre duas máquinas no VirtualBox, com IP fixo e teste de comunicação via ping.
+Virtual network with two machines in VirtualBox, with static IPs and ping connectivity testing.
 
-## Topologia
-
-| Máquina | Sistema | IP |
+## Topology
+| Machine | Operating System | IP Address |
 | --- | --- | --- |
-| VM 1 | Linux | 10.10.10.10 |
-| VM 2 | Windows 11 | 10.10.10.20 |
+| Linux | Linux | 10.10.10.10 |
+| Windows 11 | Windows | 10.10.10.20 |
 
-## O que foi feito
+## What I did
+- Installed Linux and Windows 11 virtual machines in VirtualBox
+- Configured both machines on the same virtual network
+- Set static IPs on both machines, in the 10.10.10.x range
+- Tested ping in both directions
 
-- Criação e instalação das VMs Linux e Windows 11 no VirtualBox
-- Configuração das duas na mesma rede virtual
-- IP fixo nas duas máquinas, na mesma faixa 10.10.10.x
-- Teste de ping nos dois sentidos
+## Troubleshooting
+The ping from Linux to Windows failed at first. Windows Firewall was blocking ICMP echo requests, so I enabled the inbound rule to allow them. After that, the ping worked in both directions.
 
-## Testes
-
-Windows para Linux:
-
-    ping 10.10.10.10
-
-Linux para Windows:
-
-    ping -c 4 10.10.10.20
-
-## Problema encontrado
-
-O ping do Linux para o Windows retornava **100% packet loss**, mesmo com a rede configurada certa.
-
-Causa: o firewall do Windows bloqueia ping (ICMP) por padrão.
-
-Solução, no Prompt de Comando como administrador:
-
-    netsh advfirewall firewall add rule name=PingLab protocol=icmpv4:8,any dir=in action=allow
-
-Depois disso: **4 received, 0% packet loss**.
-
-## O que aprendi
-
-- IP fixo e comunicação entre máquinas na mesma faixa
-- Ping como ferramenta de teste de rede
-- Firewall bloqueando ICMP e como liberar via terminal
-- TTL identifica o sistema: 64 no Linux, 128 no Windows
+## What I learned
+- How static IP addressing works
+- How to test connectivity between two machines
+- How a firewall can block ping even when the network is configured correctly
